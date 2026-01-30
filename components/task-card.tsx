@@ -1,12 +1,18 @@
 "use client"
 
-import { useState } from "react"
-import { User } from "lucide-react"
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/card"
+import { User, Check } from "lucide-react"
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import { Button } from "@/components/ui/button"
-import { Popover, PopoverTrigger, PopoverContent } from "@/components/ui/popover"
-import { TEAM_MEMBERS } from "@/components/kanban-board"
+import {
+  DropdownMenu,
+  DropdownMenuTrigger,
+  DropdownMenuContent,
+  DropdownMenuLabel,
+  DropdownMenuItem,
+  DropdownMenuSeparator,
+} from "@/components/ui/dropdown-menu"
+import { TEAM_MEMBERS, getMemberColor } from "@/components/kanban-board"
+import { cn } from "@/lib/utils"
 
 type TaskCardProps = {
   id: string
@@ -26,67 +32,66 @@ function getInitials(name: string) {
 }
 
 export function TaskCard({ id, title, description, assignee, onAssigneeChange }: TaskCardProps) {
-  const [open, setOpen] = useState(false)
-
   return (
-    <Card className="transition-colors hover:bg-accent/50">
-      <CardHeader className="py-0">
-        <div className="flex items-start justify-between gap-2">
-          <CardTitle className="text-sm">{title}</CardTitle>
-          <Popover open={open} onOpenChange={setOpen}>
-            <PopoverTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon-xs"
-                className="shrink-0"
-                aria-label="Change assignee"
+    <div className="group rounded-lg border bg-background p-3 shadow-sm transition-all hover:shadow-md hover:border-border/80">
+      <div className="flex items-start justify-between gap-2">
+        <h3 className="text-[13px] font-medium leading-snug">{title}</h3>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Button
+              variant="ghost"
+              size="icon-xs"
+              className="shrink-0"
+              aria-label="Change assignee"
+            >
+              <User className="size-3.5" />
+            </Button>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent align="end" className="w-52">
+            <DropdownMenuLabel className="text-xs text-muted-foreground font-medium">
+              Assign to
+            </DropdownMenuLabel>
+            <DropdownMenuSeparator />
+            {TEAM_MEMBERS.map((member) => (
+              <DropdownMenuItem
+                key={member}
+                onClick={() => onAssigneeChange(id, member)}
               >
-                <User className="size-3.5" />
-              </Button>
-            </PopoverTrigger>
-            <PopoverContent className="w-48 p-1" align="end">
-              <div className="flex flex-col">
-                {TEAM_MEMBERS.map((member) => (
-                  <button
-                    key={member}
-                    className="flex items-center gap-2 rounded-sm px-2 py-1.5 text-sm hover:bg-accent text-left"
-                    onClick={() => {
-                      onAssigneeChange(id, member)
-                      setOpen(false)
-                    }}
-                  >
-                    <Avatar size="sm">
-                      <AvatarFallback className="text-[10px]">
-                        {getInitials(member)}
-                      </AvatarFallback>
-                    </Avatar>
-                    <span>{member}</span>
-                  </button>
-                ))}
-              </div>
-            </PopoverContent>
-          </Popover>
-        </div>
-      </CardHeader>
-      {(description || assignee) && (
-        <CardContent className="pt-0">
-          {description && (
-            <p className="text-xs text-muted-foreground">{description}</p>
-          )}
-          {assignee ? (
-            <div className="mt-2 flex items-center gap-1.5">
-              <Avatar size="sm">
-                <AvatarFallback className="text-[10px]">
-                  {getInitials(assignee)}
-                </AvatarFallback>
-              </Avatar>
-              <span className="text-xs text-muted-foreground">{assignee}</span>
-            </div>
-          ) : (
-            <p className="mt-2 text-xs text-muted-foreground italic">Unassigned</p>
-          )}
-        </CardContent>
+                <Avatar size="sm">
+                  <AvatarFallback className={cn("text-[10px] font-medium", getMemberColor(member))}>
+                    {getInitials(member)}
+                  </AvatarFallback>
+                </Avatar>
+                <span className="flex-1 truncate">{member}</span>
+                {assignee === member && (
+                  <Check className="size-3.5 text-primary" />
+                )}
+              </DropdownMenuItem>
+            ))}
+          </DropdownMenuContent>
+        </DropdownMenu>
+      </div>
+
+      {description && (
+        <p className="mt-1.5 text-xs leading-relaxed text-muted-foreground line-clamp-2">
+          {description}
+        </p>
       )}
-    </Card>
+
+      <div className="mt-3 flex items-center gap-1.5">
+        {assignee ? (
+          <>
+            <Avatar size="sm">
+              <AvatarFallback className={cn("text-[10px] font-medium", getMemberColor(assignee))}>
+                {getInitials(assignee)}
+              </AvatarFallback>
+            </Avatar>
+            <span className="text-xs text-muted-foreground">{assignee}</span>
+          </>
+        ) : (
+          <span className="text-xs text-muted-foreground/60 italic">Unassigned</span>
+        )}
+      </div>
+    </div>
   )
 }

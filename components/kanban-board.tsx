@@ -18,6 +18,18 @@ export const TEAM_MEMBERS = [
   "Eve Rodriguez",
 ]
 
+const MEMBER_COLORS: Record<string, string> = {
+  "Alice Martin": "bg-blue-500/15 text-blue-700 dark:bg-blue-500/25 dark:text-blue-300",
+  "Bob Chen": "bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/25 dark:text-emerald-300",
+  "Carol Davis": "bg-violet-500/15 text-violet-700 dark:bg-violet-500/25 dark:text-violet-300",
+  "Dan Wilson": "bg-amber-500/15 text-amber-700 dark:bg-amber-500/25 dark:text-amber-300",
+  "Eve Rodriguez": "bg-rose-500/15 text-rose-700 dark:bg-rose-500/25 dark:text-rose-300",
+}
+
+export function getMemberColor(name: string) {
+  return MEMBER_COLORS[name] ?? "bg-muted text-muted-foreground"
+}
+
 type Column = {
   id: string
   title: string
@@ -101,7 +113,7 @@ export function KanbanBoard() {
   }
 
   return (
-    <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
+    <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
       {columns.map((column) => (
         <KanbanColumn
           key={column.id}

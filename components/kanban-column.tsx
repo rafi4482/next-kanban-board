@@ -12,18 +12,18 @@ type KanbanColumnProps = {
 
 export function KanbanColumn({ title, tasks, accentColor, onAssigneeChange }: KanbanColumnProps) {
   return (
-    <div className="flex flex-col rounded-lg bg-muted/50 p-3">
-      <div className="mb-3 flex items-center gap-2">
+    <div className="flex flex-col rounded-xl border bg-card shadow-sm">
+      <div className="flex items-center gap-3 border-b px-4 py-3">
         <span
-          className="inline-block h-3 w-3 rounded-full"
-          style={{ backgroundColor: accentColor }}
+          className="inline-block size-2.5 rounded-full ring-2 ring-offset-2 ring-offset-card"
+          style={{ backgroundColor: accentColor, boxShadow: `0 0 6px ${accentColor}40` }}
         />
-        <h2 className="text-sm font-semibold">{title}</h2>
-        <span className="ml-auto rounded-full bg-muted px-2 py-0.5 text-xs font-medium text-muted-foreground">
+        <h2 className="text-sm font-semibold tracking-tight">{title}</h2>
+        <span className="ml-auto flex size-5 items-center justify-center rounded-full bg-muted text-[11px] font-medium text-muted-foreground">
           {tasks.length}
         </span>
       </div>
-      <div className="flex flex-1 flex-col gap-2 overflow-y-auto">
+      <div className="flex flex-1 flex-col gap-2 p-3">
         {tasks.map((task) => (
           <TaskCard
             key={task.id}
