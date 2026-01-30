@@ -1,20 +1,16 @@
 "use client"
 
 import { TaskCard } from "@/components/task-card"
-
-type Task = {
-  id: string
-  title: string
-  description?: string
-}
+import type { Task } from "@/components/kanban-board"
 
 type KanbanColumnProps = {
   title: string
   tasks: Task[]
   accentColor: string
+  onAssigneeChange: (taskId: string, assignee: string) => void
 }
 
-export function KanbanColumn({ title, tasks, accentColor }: KanbanColumnProps) {
+export function KanbanColumn({ title, tasks, accentColor, onAssigneeChange }: KanbanColumnProps) {
   return (
     <div className="flex flex-col rounded-lg bg-muted/50 p-3">
       <div className="mb-3 flex items-center gap-2">
@@ -31,8 +27,11 @@ export function KanbanColumn({ title, tasks, accentColor }: KanbanColumnProps) {
         {tasks.map((task) => (
           <TaskCard
             key={task.id}
+            id={task.id}
             title={task.title}
             description={task.description}
+            assignee={task.assignee}
+            onAssigneeChange={onAssigneeChange}
           />
         ))}
       </div>
